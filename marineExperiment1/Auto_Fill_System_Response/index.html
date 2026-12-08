@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experiment 1: Auto-Fill & System Response</title>
   <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="../_theme.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -14,8 +15,18 @@
 </head>
 
 <body>
+  <header class="lab-head">
+    <div class="brand">
+      <span class="mark">Ballast Control</span>
+      <h1>Marine Ballast Water Tank</h1>
+    </div>
+    <div class="meta">Experiment 1 &nbsp;·&nbsp; Auto-Fill &amp; System Response</div>
+  </header>
+
   <!-- 75% 3D VIEWPORT -->
   <div id="container">
+    <div class="vignette"></div>
+    <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
     <div id="badge">⚓ WATER TANK SYSTEM</div>
     <div id="hud">
       <div class="lbl">Tank Water Level</div>
@@ -306,10 +317,16 @@
 
   </div>
 
+  <footer class="lab-foot">
+    <span>Interactive ballast plant · rendered in WebGL</span>
+    <span>Orbit: drag · Zoom: wheel · Pan: right-drag</span>
+  </footer>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
   <script src="js/plc.js"></script>
   <script src="js/tasks.js"></script>
   <script src="js/index.js"></script>
+  <script>window.addEventListener('load', function () { window.dispatchEvent(new Event('resize')); });</script>
 </body>
 
 </html>

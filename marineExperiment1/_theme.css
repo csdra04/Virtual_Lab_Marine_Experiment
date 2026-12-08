@@ -1,0 +1,276 @@
+/* ================================================================
+   Shared theme for the Marine Ballast Water Tank experiments.
+   Loaded after css/index.css so it re-skins the pages to match the
+   paper / ink / rust design used by the other modules.
+================================================================ */
+:root {
+  --ink: #0b1f2a;
+  --paper: #f2ebd9;
+  --paper-2: #e8dfc6;
+  --rust: #b4441f;
+  --rust-2: #7a2a10;
+  --line: rgba(11, 31, 42, 0.18);
+  --cyan: #5fd6ef;
+
+  /* remap the old variables used by inline styles */
+  --panel-bg: var(--paper-2);
+  --accent: var(--ink);
+  --accent-glow: rgba(11, 31, 42, 0.15);
+  --text-main: var(--ink);
+  --text-dim: rgba(11, 31, 42, 0.7);
+  --border: var(--line);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "header header" "stage panel" "footer footer";
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- header / footer ---------- */
+header.lab-head {
+  grid-area: header;
+  padding: 18px 28px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 24px; background: var(--paper);
+}
+header.lab-head .brand { display: flex; align-items: baseline; gap: 14px; }
+header.lab-head .mark {
+  font-style: italic; font-size: 13px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust-2);
+}
+header.lab-head h1 { font-weight: 400; font-size: 24px; letter-spacing: -0.01em; }
+header.lab-head .meta {
+  font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(11, 31, 42, 0.55);
+}
+footer.lab-foot {
+  grid-area: footer; padding: 8px 28px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(11, 31, 42, 0.5);
+  background: var(--paper);
+}
+
+/* ---------- 3D stage ---------- */
+#container {
+  grid-area: stage;
+  width: auto; height: auto; min-height: 0;
+  background: #06141f;
+  position: relative;
+  overflow: hidden;
+}
+#container canvas { display: block; position: absolute; inset: 0; }
+.vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(130% 110% at 50% 40%, transparent 55%, rgba(2, 10, 18, .55) 100%); }
+.cross { position: absolute; z-index: 4; width: 22px; height: 22px; pointer-events: none; opacity: .55 }
+.cross::before, .cross::after { content: ""; position: absolute; background: #3fa7c4 }
+.cross::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%) }
+.cross::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%) }
+.cross.tl { top: 16px; left: 16px } .cross.tr { top: 16px; right: 16px }
+.cross.bl { bottom: 16px; left: 16px } .cross.br { bottom: 16px; right: 16px }
+
+#badge { display: none; }
+
+/* HUD readout: dark glass panel, top-right like the other modules */
+#hud {
+  top: 18px; right: 18px; bottom: auto; left: auto;
+  width: 230px; z-index: 5;
+  background: rgba(11, 31, 42, 0.72);
+  color: var(--paper);
+  border: 1px solid rgba(242, 235, 217, 0.22);
+  padding: 14px 16px 4px;
+  backdrop-filter: blur(4px);
+}
+#hud .lbl {
+  font-family: 'Georgia', serif; font-weight: 400;
+  font-size: 10px; letter-spacing: 0.2em; color: rgba(242, 235, 217, 0.7);
+}
+#hud .val {
+  font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 600;
+  font-size: 20px; color: var(--paper); margin-bottom: 10px;
+}
+#hud .bar-bg { background: rgba(242, 235, 217, 0.15); border: 1px solid rgba(242, 235, 217, 0.3); height: 6px; }
+#hud .bar-fg { background: var(--cyan); }
+
+#hint {
+  bottom: 16px; left: 50%; right: auto; transform: translateX(-50%);
+  z-index: 5; pointer-events: none; white-space: nowrap;
+  background: rgba(11, 31, 42, 0.6); color: var(--paper);
+  border: 1px solid rgba(242, 235, 217, 0.2);
+  padding: 6px 12px;
+  font-family: 'Georgia', serif; font-style: italic; font-weight: 400;
+  font-size: 11px; letter-spacing: 0.04em; text-transform: none;
+}
+
+/* ---------- right panel ---------- */
+#side-panel {
+  grid-area: panel;
+  width: auto; height: auto; min-height: 0;
+  background: var(--paper-2);
+  border-left: 1px solid var(--line);
+  padding: 4px 0 28px;
+}
+.panel-header {
+  padding: 18px 24px 12px;
+  font-weight: 400; font-size: 11px;
+  letter-spacing: 0.28em; color: var(--rust-2);
+  border-bottom: 1px solid var(--line);
+}
+.section-title {
+  padding: 22px 24px 10px;
+  font-weight: 400; font-size: 11px;
+  letter-spacing: 0.28em; color: var(--rust-2);
+  border-top: 1px dashed var(--line);
+  margin-top: 6px;
+}
+#controls-view > .section-title:first-child,
+#analysis-view > .section-title:first-child { border-top: none; margin-top: 0; }
+
+/* tabs — same look as the module tabs */
+.sidebar-tabs {
+  background: transparent; gap: 2px;
+  margin: 14px 24px 4px;
+  border-bottom: 2px solid var(--line);
+}
+.tab-btn {
+  font-family: 'Georgia', serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; padding: 9px;
+  background: var(--paper); color: var(--ink);
+}
+.tab-btn:hover { background: var(--paper); color: var(--rust); }
+.tab-btn.active { background: var(--ink); color: var(--paper); }
+
+/* system status banner (colours still set live by the simulation) */
+#status-summary {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.06em;
+  font-size: 13px !important;
+}
+
+/* status LEDs → stat grid */
+.status-grid {
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line);
+}
+.status-item {
+  background: var(--paper-2);
+  border: none;
+  padding: 12px 10px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px; letter-spacing: 0.08em; color: rgba(11, 31, 42, 0.8);
+}
+.led, .bit {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(11, 31, 42, 0.5); background: var(--paper);
+}
+.led.active, .bit.active { background: var(--rust); border-color: var(--rust-2); box-shadow: 0 0 6px rgba(180, 68, 31, 0.6); }
+
+/* scenario cards → preset style */
+.scenario-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 12px 14px;
+}
+.scenario-card:hover { background: var(--paper); border-color: var(--ink); }
+.scenario-card.active { background: var(--rust); color: var(--paper); border-color: var(--rust-2); }
+.scenario-card.active p { color: rgba(242, 235, 217, 0.85); }
+.scenario-card h4 { font-family: 'Georgia', serif; font-style: italic; font-weight: 700; letter-spacing: 0.04em; text-transform: none; font-size: 14px; }
+.scenario-card p { font-size: 12px; color: rgba(11, 31, 42, 0.7); }
+
+/* buttons */
+.btn {
+  font-family: 'Georgia', serif; font-style: italic; font-weight: 700;
+  font-size: 12px; letter-spacing: 0.06em; text-transform: none;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 11px 12px;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-red, #btn-stop { background: var(--rust) !important; color: var(--paper) !important; border-color: var(--rust-2) !important; }
+.btn-red:hover, #btn-stop:hover { background: var(--rust-2) !important; }
+.task-run-btn { background: var(--rust) !important; color: var(--paper) !important; border-color: var(--rust-2) !important; }
+.task-run-btn:hover { background: var(--rust-2) !important; }
+#btn-download-csv { background: var(--ink) !important; color: var(--paper) !important; border: 1px solid var(--ink) !important; }
+
+/* slider */
+.control-group .lbl, .btn-group .lbl {
+  font-family: 'Georgia', serif; font-size: 12px; font-weight: 700;
+  color: var(--ink); text-transform: none; letter-spacing: 0;
+}
+.slider {
+  height: 4px; background: var(--line); border: none; border-radius: 2px;
+  accent-color: var(--rust);
+}
+.slider::-webkit-slider-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--rust); border: 2px solid var(--paper); }
+.slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--rust); border: 2px solid var(--paper); }
+
+/* ladder logic monitor */
+.net-block { border-color: var(--line); background: var(--paper); }
+.net-hdr { background: var(--paper-2); border-bottom-color: var(--line); }
+.net-block.net-firing { border-color: var(--ink); }
+.net-block.net-firing .net-hdr { background: var(--ink); color: var(--paper); }
+.net-block.net-firing .rung-line { background: var(--ink); }
+
+/* tables, log, chart */
+.io-tbl { background: var(--paper); }
+.io-tbl th { background: #18446b; color: #fff; }
+.io-state.io-active { color: var(--rust); }
+.log-box {
+  background: #0b1f2a; color: #cfe8f0;
+  border: 1px solid var(--line);
+  box-shadow: none; min-height: 220px;
+}
+.log-entry { border-bottom-color: rgba(242, 235, 217, 0.1); }
+.log-ts { color: var(--cyan); }
+#realtime-chart { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 0 !important; }
+#scenario-details > div,
+#side-panel div[style*="border: 2px solid #000"] { border: 1px solid var(--line) !important; background: var(--paper) !important; border-radius: 0 !important; }
+#scenario-plot { border-radius: 0 !important; box-shadow: none !important; }
+
+/* fault diagnostic card */
+#fault-diagnostic {
+  background: var(--paper) !important;
+  border: 1px solid var(--rust) !important;
+  border-left: 5px solid var(--rust) !important;
+  box-shadow: none !important;
+}
+
+/* analysis task cards */
+.analysis-task-card { border-color: var(--line); background: var(--paper); }
+.analysis-task-card:hover { box-shadow: 3px 3px 0 var(--line); }
+.task-card-header { background: var(--ink); color: var(--paper); }
+.task-card-header:hover { background: #163447; }
+.task-number { background: var(--rust); color: var(--paper); border-color: var(--rust-2); }
+
+/* ---------- mobile (same approach as the other modules) ---------- */
+@media (max-width: 900px) {
+  html, body { height: auto; overflow: auto; }
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 55vh auto auto;
+    grid-template-areas: "header" "stage" "panel" "footer";
+    height: auto; min-height: 100vh;
+  }
+  header.lab-head { flex-wrap: wrap; padding: 14px 16px 10px; gap: 6px 16px; }
+  header.lab-head .brand { flex-direction: column; gap: 2px; }
+  header.lab-head h1 { font-size: 20px; }
+  footer.lab-foot { flex-wrap: wrap; padding: 8px 16px; }
+  #container { min-height: 55vh; }
+  #side-panel { overflow: visible; border-left: none; border-top: 1px solid var(--line); }
+  #hud { width: 180px; top: 12px; right: 12px; padding: 10px 12px 2px; }
+  #hud .val { font-size: 16px; }
+  #hint { display: none; }
+}
