@@ -614,31 +614,6 @@ function buildSea() {
     scene.add(f);
   }
 
-  buildDistantShips();
-}
-
-function buildDistantShips() {
-  const hullMat = new THREE.MeshPhongMaterial({ color: 0x334455, shininess: 20 });
-  const supMat = new THREE.MeshPhongMaterial({ color: 0x445566, shininess: 15 });
-  const shipDefs = [
-    { x: -80, z: -120, rot: 0.2 },
-    { x: 90, z: -160, rot: -0.1 },
-    { x: -30, z: -200, rot: 0.05 }
-  ];
-  shipDefs.forEach(d => {
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(22, 3.5, 8), hullMat);
-    hull.position.set(d.x, 1.0, d.z);
-    hull.rotation.y = d.rot;
-    scene.add(hull);
-    const sup = new THREE.Mesh(new THREE.BoxGeometry(8, 5, 5), supMat);
-    sup.position.set(d.x - 3, 5.5, d.z);
-    sup.rotation.y = d.rot;
-    scene.add(sup);
-    // Funnel
-    const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, 4, 12), hullMat);
-    fun.position.set(d.x - 4, 9, d.z);
-    scene.add(fun);
-  });
 }
 
 /* ================================================================
@@ -1830,6 +1805,15 @@ function updateWaterLevel(level) {
 }
 
 function log(msg) {
+  // Record the message as a timed event so the analysis tasks (e.g. Task 4) can find it
+  if (typeof dataLog !== 'undefined' && typeof scenarioActive !== 'undefined' && scenarioActive) {
+    dataLog.push({
+      time: simTime, level: curVol / MAX_VOL,
+      pump: PLC_Q.q00, valve: PLC_Q.q01,
+      i00: PLC_I.i00, i01: PLC_I.i01, i02: PLC_I.i02,
+      event: String(msg).replace(/<[^>]*>/g, '')
+    });
+  }
   const box = document.getElementById('log-box');
   if (!box) return;
   const div = document.createElement('div');
@@ -1918,7 +1902,7 @@ function setupEvents() {
     if (resCon) resCon.classList.add('hidden');
 
     // Hide fault injection buttons and clear their styles
-    document.getElementById('fault-injection-list').classList.add('hidden');
+    document.getElementById('fault-injection-list')?.classList.add('hidden');
     document.querySelectorAll('.fault-btn').forEach(b => {
       b.classList.remove('active-fault');
       b.style.background = '#fff';
@@ -2029,6 +2013,7 @@ function setupEvents() {
  * runScenario: Triggers specific simulation conditions
  */
 window.runScenario = function(type) {
+  window._activeScenario = type;
   // Update UI selection
   document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('active'));
   const cards = document.querySelectorAll('.scenario-card');
@@ -2057,7 +2042,7 @@ window.runScenario = function(type) {
   if (resCon) resCon.classList.remove('hidden');
   
   if (type === 'A') {
-    cards[0].classList.add('active');
+    cards.forEach(c => { if ((c.getAttribute('onclick') || '').includes("'" + type + "'")) c.classList.add('active'); });
     curVol = 0.05 * MAX_VOL; // Start empty for fill test
     leakEnabled = false;
     
@@ -2091,7 +2076,7 @@ window.runScenario = function(type) {
 
   
   if (type === 'B') {
-    cards[1].classList.add('active');
+    cards.forEach(c => { if ((c.getAttribute('onclick') || '').includes("'" + type + "'")) c.classList.add('active'); });
     curVol = 0.90 * MAX_VOL; // Start full for leak test
     leakEnabled = true;
     log("SCENARIO B: Maintaining Level against 2m³/h Discharge");
@@ -2110,7 +2095,7 @@ window.runScenario = function(type) {
   }
   
   if (type === 'C') {
-    cards[2].classList.add('active');
+    cards.forEach(c => { if ((c.getAttribute('onclick') || '').includes("'" + type + "'")) c.classList.add('active'); });
     curVol = 0.75 * MAX_VOL; // Start at 75% so Fault 3 drain is clearly visible
     leakEnabled = false;
     diagnosticsActive = true; // Enable diagnostics for Scenario C (Fault Timeline)
@@ -2118,7 +2103,7 @@ window.runScenario = function(type) {
     log("Automated Fault Timeline Initiated — Fault 3 (Valve Stuck OPEN) auto-injects at t=300s");
     
     // Show Fault Injection Controls for Scenario C
-    document.getElementById('fault-injection-list').classList.remove('hidden');
+    document.getElementById('fault-injection-list')?.classList.remove('hidden');
 
     details.innerHTML = `
       <div style="background: rgba(0, 0, 0, 0.05); padding: 12px; border-radius: 4px; border: 2px solid #000;">
@@ -2155,7 +2140,7 @@ window.runScenario = function(type) {
 
   } else {
     // Hide Fault Injection Controls for other scenarios
-    document.getElementById('fault-injection-list').classList.add('hidden');
+    document.getElementById('fault-injection-list')?.classList.add('hidden');
   }
 
 };
@@ -2499,11 +2484,11 @@ function animate() {
   }
 
   // AUTOMATED TIMELINE (Scenario C)
-  if (scenarioActive && document.querySelectorAll('.scenario-card')[2].classList.contains('active')) {
-    if (simTime >= 150 && simTime < 150.1 && !faults.low_sensor_fail) injectFault('low_sensor');
-    if (simTime >= 200 && simTime < 200.1 && !faults.high_sensor_stuck) injectFault('high_stuck');
-    if (simTime >= 250 && simTime < 250.1 && !faults.cavitation) injectFault('cavitation');
-    if (simTime >= 300 && simTime < 300.1 && !faults.valve_stuck_open) injectFault('valve_stuck');
+  if (scenarioActive && window._activeScenario === 'C') {
+    if (simTime >= 150 && simTime - delta < 150 && !faults.low_sensor_fail) injectFault('low_sensor');
+    if (simTime >= 200 && simTime - delta < 200 && !faults.high_sensor_stuck) injectFault('high_stuck');
+    if (simTime >= 250 && simTime - delta < 250 && !faults.cavitation) injectFault('cavitation');
+    if (simTime >= 300 && simTime - delta < 300 && !faults.valve_stuck_open) injectFault('valve_stuck');
   }
 
 
