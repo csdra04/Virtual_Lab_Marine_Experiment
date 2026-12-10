@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experiment 1: Auto-Fill & System Response</title>
+  <title>Experiment 2: Steady-State & Duty Cycle</title>
   <link rel="stylesheet" href="css/index.css">
-  <link rel="stylesheet" href="../_theme.css">
+  <link rel="stylesheet" href="../shared/ballast_theme.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
       <span class="mark">Ballast Control</span>
       <h1>Marine Ballast Water Tank</h1>
     </div>
-    <div class="meta">Experiment 1 &nbsp;·&nbsp; Auto-Fill &amp; System Response</div>
+    <div class="meta">Experiment 2 &nbsp;·&nbsp; Steady-State &amp; Duty Cycle</div>
   </header>
 
   <!-- 75% 3D VIEWPORT -->
@@ -78,11 +78,14 @@
 
     <div class="section-title">Normal Operation Testing</div>
     <div class="scenario-list">
-      <div class="scenario-card active" onclick="runScenario('A')">
-        <h4>Scenario A: Auto-Fill</h4>
-        <p>Empty tank fill-test. Shutdown at 91%.</p>
+      
+      <div class="scenario-card active" onclick="runScenario('B')">
+        <h4>Scenario B: Maintaining Level against Outlet Leak</h4>
+        <p>Maintain level against 2m³/h outlet flow. Observe duty cycle.</p>
       </div>
-      </div>
+    </div>
+
+    
 
     <div class="section-title">PLC System Status</div>
     <div class="status-grid">
@@ -257,56 +260,29 @@
 
     <div class="section-title">Data Collection and Analysis</div>
 
-    <!-- TASK 1: Hysteresis Characterization -->
-    <div class="analysis-task-card" id="task1-card">
-      <div class="task-card-header" onclick="toggleTask('task1')">
+    <!-- TASK 3: Steady-State Behavior -->
+    <div class="analysis-task-card" id="task3-card">
+      <div class="task-card-header" onclick="toggleTask('task3')">
         <div class="task-title-row">
-          <span class="task-number">TASK 1</span>
-          <span class="task-name">Hysteresis Characterization</span>
+          <span class="task-number">TASK 3</span>
+          <span class="task-name">Steady-State Behavior</span>
         </div>
-        <span class="task-chevron" id="task1-chevron">▼</span>
+        <span class="task-chevron" id="task3-chevron">▼</span>
       </div>
-      <div class="task-body hidden" id="task1-body">
+      <div class="task-body hidden" id="task3-body">
         <div class="task-steps">
-          <div class="task-step"><span class="step-dot"></span>Calculate sensor trigger points — actual level at which switching occurs</div>
-          <div class="task-step"><span class="step-dot"></span>Compute hysteresis band — difference between rising and falling trigger levels</div>
-          <div class="task-step"><span class="step-dot"></span>Compare measured hysteresis to sensor specification (±1%)</div>
+          <div class="task-step"><span class="step-dot"></span>Analyze hunting (oscillations) around setpoint with outlet leak</div>
+          <div class="task-step"><span class="step-dot"></span>Calculate average tank level, minimum, and maximum levels during steady state</div>
+          <div class="task-step"><span class="step-dot"></span>Determine pump duty cycle percentage: D = t<sub>on</sub> / (t<sub>on</sub> + t<sub>off</sub>)</div>
         </div>
-        <div class="task1-status-bar" id="task1-status-bar">
-          <span class="task1-status-dot" id="task1-status-dot"></span>
-          <span id="task1-status-text">Ready — click START to run the hysteresis experiment automatically.</span>
+        <div class="task1-status-bar" id="task3-status-bar">
+          <span class="task1-status-dot" id="task3-status-dot"></span>
+          <span id="task3-status-text">Ready — click START to run Scenario B (level maintenance).</span>
         </div>
-        <button class="btn task-run-btn" id="task1-run-btn" onclick="startTask1()">▶ START TASK 1</button>
-        <div class="task-results hidden" id="task1-results">
+        <button class="btn task-run-btn" id="task3-run-btn" onclick="startTask3()">▶ START TASK 3</button>
+        <div class="task-results hidden" id="task3-results">
           <div class="task-results-title">⬡ RESULTS</div>
-          <div id="task1-output"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TASK 2: System Response Time -->
-    <div class="analysis-task-card" id="task2-card">
-      <div class="task-card-header" onclick="toggleTask('task2')">
-        <div class="task-title-row">
-          <span class="task-number">TASK 2</span>
-          <span class="task-name">System Response Time</span>
-        </div>
-        <span class="task-chevron" id="task2-chevron">▼</span>
-      </div>
-      <div class="task-body hidden" id="task2-body">
-        <div class="task-steps">
-          <div class="task-step"><span class="step-dot"></span>Measure delay between high-level sensor trigger (I0.2 ON) and pump shutdown (Q0.0 OFF)</div>
-          <div class="task-step"><span class="step-dot"></span>Separate electrical response (PLC scan + solenoid) from mechanical coast-down</div>
-          <div class="task-step"><span class="step-dot"></span>Verify total response within 2–5 s marine specification</div>
-        </div>
-        <div class="task1-status-bar" id="task2-status-bar">
-          <span class="task1-status-dot" id="task2-status-dot"></span>
-          <span id="task2-status-text">Ready — click START to run Scenario A and capture shutdown timing.</span>
-        </div>
-        <button class="btn task-run-btn" id="task2-run-btn" onclick="startTask2()">▶ START TASK 2</button>
-        <div class="task-results hidden" id="task2-results">
-          <div class="task-results-title">⬡ RESULTS</div>
-          <div id="task2-output"></div>
+          <div id="task3-output"></div>
         </div>
       </div>
     </div>

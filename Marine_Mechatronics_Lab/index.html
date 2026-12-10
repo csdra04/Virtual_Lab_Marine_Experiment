@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Mechatronics Lab | Experiments 1&ndash;10</title>
+<style>
+  body {
+    margin: 0;
+    background: #f4f1ea;
+    color: #1d2a33;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .topbar {
+    background: #0f2f4a;
+    color: #fff;
+    border-bottom: 4px solid #c58b2b;
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .topbar .titles { flex: 1; text-align: center; }
+  .topbar .titles small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #c9d6e0; }
+  .topbar h1 { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 26px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 40px; }
+  .intro { border-left: 3px solid #c58b2b; padding: 2px 0 2px 14px; margin: 0 0 26px; color: #44525c; }
+  .intro b { color: #1d2a33; }
+
+  .contents { font-size: 14px; margin-bottom: 28px; }
+  .contents a { color: #0f4c7a; margin-right: 16px; }
+
+  .project {
+    background: #fff;
+    border: 1px solid #d8d2c4;
+    margin-bottom: 26px;
+  }
+  .project-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #e9e4d8;
+    border-bottom: 1px solid #d8d2c4;
+  }
+  .project-title h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 20px; }
+  .project-title h2 span { color: #8a5a12; margin-right: 6px; }
+  .project-title a { font-size: 13px; color: #0f4c7a; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+  a.expt {
+    display: block;
+    border: 1px solid #cfd8de;
+    border-top: 3px solid #0f4c7a;
+    background: #fbfcfd;
+    padding: 12px 14px 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.expt:hover { background: #eef4f8; border-color: #9fb6c6; border-top-color: #c58b2b; }
+  a.expt:focus-visible { outline: 2px solid #c58b2b; outline-offset: 2px; }
+  .expt .no { font-size: 12px; font-weight: 600; color: #6b7a84; }
+  .expt h3 { margin: 3px 0 6px; font-size: 15.5px; color: #0f2f4a; }
+  .expt p { margin: 0; font-size: 13px; color: #55636d; }
+
+  footer { border-top: 1px solid #d8d2c4; color: #6b7a84; font-size: 12.5px; text-align: center; padding: 16px 20px 24px; }
+
+  @media (max-width: 560px) {
+    .topbar h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="titles">
+      <small>Virtual Laboratory</small>
+      <h1>Marine Mechatronics System Design Lab</h1>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="intro">
+    <b>Proposed experiments.</b> The ten experiments of the lab, numbered 1&ndash;10 in three modules: ballast water tank, control valves and actuators.
+    Select an experiment to open its simulator. <a href="../index.html">Back to the lab home page</a>.
+  </p>
+
+  <div class="contents">
+    Modules:
+    <a href="#m1">1. Ballast Water Tank</a>
+    <a href="#m2">2. Control Valve Dynamics</a>
+    <a href="#m3">3. Actuator Control Systems</a>
+  </div>
+
+  <div class="project" id="m1">
+    <div class="project-title">
+      <h2><span>Module 1</span> Marine Ballast Water Tank</h2>
+    </div>
+    <div class="grid">
+      <a class="expt" href="01_Auto_Fill_System_Response/index.html">
+        <div class="no">Expt. 1</div>
+        <h3>Auto-Fill &amp; Response Time Analysis</h3>
+        <p>Scenario A. Hysteresis characterization (Task 1) and system response time (Task 2).</p>
+      </a>
+      <a class="expt" href="02_Steady_State_Duty_Cycle/index.html">
+        <div class="no">Expt. 2</div>
+        <h3>Steady-State &amp; Duty Cycle Analysis</h3>
+        <p>Scenario B. Pump duty cycle behaviour against an outlet leak (Task 3).</p>
+      </a>
+      <a class="expt" href="03_Fault_Injection_Safety_Interlocks/index.html">
+        <div class="no">Expt. 3</div>
+        <h3>Fault Injection &amp; Safety Interlocks</h3>
+        <p>Scenario C. Diagnostic fault injection (Task 4): stuck valves, cavitation.</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="project" id="m2">
+    <div class="project-title">
+      <h2><span>Module 2</span> Marine Control Valve Dynamics</h2>
+    </div>
+    <div class="grid">
+      <a class="expt" href="04_Equal_Percent_Characterization/index.html">
+        <div class="no">Expt. 4</div>
+        <h3>Equal % Characterization</h3>
+        <p>Steady-state measurements and dynamic response of an equal-percentage valve.</p>
+      </a>
+      <a class="expt" href="05_Linear_Valve_Characterization/index.html">
+        <div class="no">Expt. 5</div>
+        <h3>Linear Valve Characterization</h3>
+        <p>Characterization and response testing of a linear valve.</p>
+      </a>
+      <a class="expt" href="06_Flow_Characteristics_Pressure_Drop/index.html">
+        <div class="no">Expt. 6</div>
+        <h3>Flow Characteristics &amp; Pressure Drop</h3>
+        <p>Pressure drop variation; installed vs inherent characteristics.</p>
+      </a>
+      <a class="expt" href="07_Valve_Fault_Scenarios/index.html">
+        <div class="no">Expt. 7</div>
+        <h3>Valve Fault Scenarios</h3>
+        <p>Wear and mechanical faults and their effect on control performance.</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="project" id="m3">
+    <div class="project-title">
+      <h2><span>Module 3</span> Marine Actuator Control Systems</h2>
+    </div>
+    <div class="grid">
+      <a class="expt" href="08_Servo_Motor_Control_Analysis/index.html">
+        <div class="no">Expt. 8</div>
+        <h3>Servo Motor Control Analysis</h3>
+        <p>Steering gear. Closed-loop feedback, static/dynamic accuracy and load effects.</p>
+      </a>
+      <a class="expt" href="09_Stepper_Motor_Envelope_Profiling/index.html">
+        <div class="no">Expt. 9</div>
+        <h3>Stepper Motor Envelope &amp; Profiling</h3>
+        <p>Anchor windlass. Microstepping, torque-speed trade-off, acceleration ramps.</p>
+      </a>
+      <a class="expt" href="10_Actuator_Fault_Injection/index.html">
+        <div class="no">Expt. 10</div>
+        <h3>Actuator Fault Injection</h3>
+        <p>Stiction, EMI noise and magnetic slippage on both actuator types.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Marine Mechatronics System Design Lab &middot; Indian Naval Academy, Ezhimala &amp; NITK Surathkal
+</footer>
+
+</body>
+</html>
