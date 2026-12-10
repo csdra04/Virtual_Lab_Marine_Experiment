@@ -107,6 +107,7 @@
     <a href="#m2">2. Control Valve Dynamics</a>
     <a href="#m3">3. Actuator Control Systems</a>
     <a href="#m4">Additional: Sensor Interface</a>
+    <a href="#m5">Additional: Network Security</a>
   </div>
 
   <div class="project" id="m1">
@@ -211,6 +212,64 @@
         <div class="no">Expt. A4</div>
         <h3>Combined Sensor Experiment</h3>
         <p>RTD, current-loop and vibration channels on one signal conditioning rack.</p>
+      </a>
+    </div>
+  </div>
+  <div class="project" id="m5">
+    <div class="project-title">
+      <h2><span>Additional module</span> Network Protocol Security Test Bench</h2>
+      <a href="network_security/index.html">Module index</a>
+    </div>
+    <div class="grid">
+      <a class="expt" href="network_security/ARP_Spoofing_MITM/index.html">
+        <div class="no">Expt. C1 &middot; ARP · layer 2</div>
+        <h3>ARP Spoofing &amp; Man-in-the-Middle</h3>
+        <p>Show how forged ARP replies redirect a host’s traffic through an attacker, and how ARP monitoring and Dynamic ARP Inspection detect and stop it.</p>
+      </a>
+      <a class="expt" href="network_security/MAC_Flooding_CAM_Overflow/index.html">
+        <div class="no">Expt. C2 &middot; Ethernet · layer 2</div>
+        <h3>MAC Flooding &amp; CAM Table Overflow</h3>
+        <p>Fill a switch’s CAM table with random source MACs so it floods unicast frames to every port, then contain it with port security.</p>
+      </a>
+      <a class="expt" href="network_security/DHCP_Starvation_Rogue_Server/index.html">
+        <div class="no">Expt. C3 &middot; DHCP · UDP 67/68</div>
+        <h3>DHCP Starvation &amp; Rogue Server</h3>
+        <p>Exhaust the DHCP lease pool with fake clients, observe the rogue offer that follows, and block it with DHCP snooping.</p>
+      </a>
+      <a class="expt" href="network_security/DNS_Response_Spoofing/index.html">
+        <div class="no">Expt. C4 &middot; DNS · UDP 53</div>
+        <h3>DNS Response Spoofing</h3>
+        <p>Race forged DNS answers against the real server to send a client to the wrong host, and reject them with DNSSEC validation.</p>
+      </a>
+      <a class="expt" href="network_security/ICMP_Flood_DoS/index.html">
+        <div class="no">Expt. C5 &middot; ICMP · layer 3</div>
+        <h3>ICMP Flood Denial of Service</h3>
+        <p>Saturate a server link with echo requests, measure the loss of service, and recover it with ICMP rate limiting.</p>
+      </a>
+      <a class="expt" href="network_security/TCP_SYN_Flood/index.html">
+        <div class="no">Expt. C6 &middot; TCP · port 80</div>
+        <h3>TCP SYN Flood</h3>
+        <p>Exhaust a web server’s half-open connection backlog with spoofed SYNs, then keep it serving with SYN cookies.</p>
+      </a>
+      <a class="expt" href="network_security/TCP_RST_Injection/index.html">
+        <div class="no">Expt. C7 &middot; TCP · session</div>
+        <h3>TCP RST Injection &amp; Session Reset</h3>
+        <p>Tear down a live TCP session with forged RST segments, and defeat blind resets with RFC 5961 challenge ACKs.</p>
+      </a>
+      <a class="expt" href="network_security/HTTP_Slowloris_DoS/index.html">
+        <div class="no">Expt. C8 &middot; HTTP · port 80</div>
+        <h3>HTTP Slowloris Slow-Header DoS</h3>
+        <p>Hold every web server worker with incomplete requests, and free them with header timeouts and per-IP limits.</p>
+      </a>
+      <a class="expt" href="network_security/SSH_Brute_Force/index.html">
+        <div class="no">Expt. C9 &middot; SSH · port 22</div>
+        <h3>SSH Password Brute Force</h3>
+        <p>Guess a weak admin password from a wordlist, detect the failed-login burst, and stop it with fail2ban and key-only login.</p>
+      </a>
+      <a class="expt" href="network_security/Modbus_Unauthorized_Write/index.html">
+        <div class="no">Expt. C10 &middot; Modbus/TCP · port 502</div>
+        <h3>Modbus/TCP Unauthorized Register Write</h3>
+        <p>Change a PLC pump setpoint from an unauthorised host over unauthenticated Modbus/TCP, and block it with an industrial firewall allowlist.</p>
       </a>
     </div>
   </div>

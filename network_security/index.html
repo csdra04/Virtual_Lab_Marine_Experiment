@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Protocol Security Test Bench | Module Index</title>
+<style>
+  body {
+    margin: 0;
+    background: #f4f1ea;
+    color: #1d2a33;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .topbar {
+    background: #0f2f4a;
+    color: #fff;
+    border-bottom: 4px solid #c58b2b;
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .topbar .titles { flex: 1; text-align: center; }
+  .topbar .titles small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #c9d6e0; }
+  .topbar h1 { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 26px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 40px; }
+  .intro { border-left: 3px solid #c58b2b; padding: 2px 0 2px 14px; margin: 0 0 26px; color: #44525c; }
+  .intro b { color: #1d2a33; }
+
+  .contents { font-size: 14px; margin-bottom: 28px; }
+  .contents a { color: #0f4c7a; margin-right: 16px; }
+
+  .project {
+    background: #fff;
+    border: 1px solid #d8d2c4;
+    margin-bottom: 26px;
+  }
+  .project-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #e9e4d8;
+    border-bottom: 1px solid #d8d2c4;
+  }
+  .project-title h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 20px; }
+  .project-title h2 span { color: #8a5a12; margin-right: 6px; }
+  .project-title a { font-size: 13px; color: #0f4c7a; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    padding: 16px;
+  }
+  a.expt {
+    display: block;
+    border: 1px solid #cfd8de;
+    border-top: 3px solid #0f4c7a;
+    background: #fbfcfd;
+    padding: 12px 14px 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.expt:hover { background: #eef4f8; border-color: #9fb6c6; border-top-color: #c58b2b; }
+  a.expt:focus-visible { outline: 2px solid #c58b2b; outline-offset: 2px; }
+  .expt .no { font-size: 12px; font-weight: 600; color: #6b7a84; }
+  .expt h3 { margin: 3px 0 6px; font-size: 15.5px; color: #0f2f4a; }
+  .expt p { margin: 0; font-size: 13px; color: #55636d; }
+
+  footer { border-top: 1px solid #d8d2c4; color: #6b7a84; font-size: 12.5px; text-align: center; padding: 16px 20px 24px; }
+
+  @media (max-width: 560px) {
+    .topbar h1 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="titles"><small>Virtual Laboratory</small><h1>Network Protocol Security Test Bench</h1></div></div></div>
+<div class="wrap">
+  <p class="intro"><b>Ten protocol attack experiments.</b> Each one runs a common network attack against a simulated lab LAN at three defence levels (none, IDS only, IDS + prevention) and records the impact, detection time and outcome. All traffic is simulated in the browser. <a href="../index.html">Back to the list of experiments</a>.</p>
+  <div class="project">
+    <div class="project-title"><h2><span>Additional module</span> Network Protocol Security</h2><a href="../index.html">Lab home</a></div>
+    <div class="grid">
+      <a class="expt" href="ARP_Spoofing_MITM/index.html">
+        <div class="no">Expt. C1 &middot; ARP · layer 2</div>
+        <h3>ARP Spoofing &amp; Man-in-the-Middle</h3>
+        <p>Show how forged ARP replies redirect a host’s traffic through an attacker, and how ARP monitoring and Dynamic ARP Inspection detect and stop it.</p>
+      </a>
+      <a class="expt" href="MAC_Flooding_CAM_Overflow/index.html">
+        <div class="no">Expt. C2 &middot; Ethernet · layer 2</div>
+        <h3>MAC Flooding &amp; CAM Table Overflow</h3>
+        <p>Fill a switch’s CAM table with random source MACs so it floods unicast frames to every port, then contain it with port security.</p>
+      </a>
+      <a class="expt" href="DHCP_Starvation_Rogue_Server/index.html">
+        <div class="no">Expt. C3 &middot; DHCP · UDP 67/68</div>
+        <h3>DHCP Starvation &amp; Rogue Server</h3>
+        <p>Exhaust the DHCP lease pool with fake clients, observe the rogue offer that follows, and block it with DHCP snooping.</p>
+      </a>
+      <a class="expt" href="DNS_Response_Spoofing/index.html">
+        <div class="no">Expt. C4 &middot; DNS · UDP 53</div>
+        <h3>DNS Response Spoofing</h3>
+        <p>Race forged DNS answers against the real server to send a client to the wrong host, and reject them with DNSSEC validation.</p>
+      </a>
+      <a class="expt" href="ICMP_Flood_DoS/index.html">
+        <div class="no">Expt. C5 &middot; ICMP · layer 3</div>
+        <h3>ICMP Flood Denial of Service</h3>
+        <p>Saturate a server link with echo requests, measure the loss of service, and recover it with ICMP rate limiting.</p>
+      </a>
+      <a class="expt" href="TCP_SYN_Flood/index.html">
+        <div class="no">Expt. C6 &middot; TCP · port 80</div>
+        <h3>TCP SYN Flood</h3>
+        <p>Exhaust a web server’s half-open connection backlog with spoofed SYNs, then keep it serving with SYN cookies.</p>
+      </a>
+      <a class="expt" href="TCP_RST_Injection/index.html">
+        <div class="no">Expt. C7 &middot; TCP · session</div>
+        <h3>TCP RST Injection &amp; Session Reset</h3>
+        <p>Tear down a live TCP session with forged RST segments, and defeat blind resets with RFC 5961 challenge ACKs.</p>
+      </a>
+      <a class="expt" href="HTTP_Slowloris_DoS/index.html">
+        <div class="no">Expt. C8 &middot; HTTP · port 80</div>
+        <h3>HTTP Slowloris Slow-Header DoS</h3>
+        <p>Hold every web server worker with incomplete requests, and free them with header timeouts and per-IP limits.</p>
+      </a>
+      <a class="expt" href="SSH_Brute_Force/index.html">
+        <div class="no">Expt. C9 &middot; SSH · port 22</div>
+        <h3>SSH Password Brute Force</h3>
+        <p>Guess a weak admin password from a wordlist, detect the failed-login burst, and stop it with fail2ban and key-only login.</p>
+      </a>
+      <a class="expt" href="Modbus_Unauthorized_Write/index.html">
+        <div class="no">Expt. C10 &middot; Modbus/TCP · port 502</div>
+        <h3>Modbus/TCP Unauthorized Register Write</h3>
+        <p>Change a PLC pump setpoint from an unauthorised host over unauthenticated Modbus/TCP, and block it with an industrial firewall allowlist.</p>
+      </a>
+    </div>
+  </div>
+</div>
+<footer>Marine Mechatronics System Design Lab &middot; Indian Naval Academy, Ezhimala &amp; NITK Surathkal</footer>
+</body>
+</html>
